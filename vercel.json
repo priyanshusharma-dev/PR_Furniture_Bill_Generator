@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/PR_Furniture_Quotation_and_Bill.html"
+    }
+  ]
+}

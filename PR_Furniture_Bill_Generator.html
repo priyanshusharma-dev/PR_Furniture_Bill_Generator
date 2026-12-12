@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#1F3A5F">
+    <title>P. R. Furniture - Quotation &amp; Bill</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bar">
+        <button id="dlPdf">Download PDF</button>
+        <button class="s" id="pr">Print</button>
+        <button class="s" id="ad">+ Add row</button>
+        <button class="s" id="nw">New blank bill</button>
+        <button class="s" id="sv">Save bill</button>
+        <button class="s saved-toggle" id="savedToggle" type="button" aria-expanded="false">
+            Saved Bills <span class="count-pill" id="savedCount">0</span>
+        </button>
+        <span id="saveStatus" class="save-status" aria-live="polite"></span>
+    </div>
+    <div id="savedPanel" class="saved-panel" hidden>
+        <div class="saved-head">
+            <div class="saved-title">Saved Bills <small>Stored when you click Save bill or Download PDF</small></div>
+            <input id="savedSearch" class="saved-search" type="search" placeholder="Search client or bill no...">
+        </div>
+        <div id="savedList" class="saved-list"></div>
+    </div>
+    <div class="hint">Everything you type is saved automatically on this device. Click any text to edit.</div>
+    <div class="page">
+        <h1>P. R. FURNITURE</h1>
+        <div class="tag">ALL TYPES OF FURNITURE &amp; INTERIORS</div>
+        <div class="ct"><b>Mobile:</b> 9822449477 &nbsp;&nbsp;&nbsp; <b>|</b> &nbsp;&nbsp;&nbsp; <b>Email:</b>
+            <a>ps9671939@gmail.com</a></div>
+        <div class="badge">BILL</div>
+        <div class="info">
+            <div class="to">
+                <div class="lb">BILL TO : -</div>
+                <textarea id="cl" rows="2" placeholder="Client name"></textarea>
+            </div>
+            <div>
+                <div class="lb">BILL NO.</div>
+                <div class="no"><input id="bn" placeholder="000"></div>
+                <div class="lb">DATE :</div>
+                <div class="dt"><input id="dt"></div>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <colgroup>
+                    <col style="width:9%">
+                    <col style="width:28%">
+                    <col style="width:7%">
+                    <col style="width:7.5%">
+                    <col style="width:9.5%">
+                    <col style="width:10%">
+                    <col style="width:13%">
+                    <col style="width:15.5%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="l">SR. NO.</th>
+                        <th class="l">PARTICULARS</th>
+                        <th>QTY.</th>
+                        <th>R. FT.</th>
+                        <th>SQ. FT.</th>
+                        <th>TOTAL</th>
+                        <th class="r">RATE</th>
+                        <th class="r">AMOUNT</th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <div class="footer-block">
+            <div class="tot">
+                <span class="lb">TOTAL</span>
+                <div class="v" id="gt">0</div>
+            </div>
+            <div class="w">
+                <span class="lb">RS. IN WORDS : - </span>
+                <span id="wd"></span>
+            </div>
+            <div class="sg">
+                <div>Receiver's Signature</div>
+                <div class="r">For P. R. FURNITURE<small>Authorised Signatory</small></div>
+            </div>
+            <div class="ty">Thank you for your business!</div>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-card">
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalMsg" class="modal-msg"></p>
+            <div class="modal-actions">
+                <button type="button" id="modalCancel" class="modal-btn cancel">Cancel</button>
+                <button type="button" id="modalOk" class="modal-btn confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
