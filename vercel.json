@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/PR_Furniture_Quotation_and_Bill.html"
+      "destination": "/PR_Furniture_Bill_Generator.html"
     }
   ]
 }
